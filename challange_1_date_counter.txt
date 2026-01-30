@@ -1,0 +1,42 @@
+import { useState } from "react";
+
+export default function App() {
+  return (
+    <div>
+      <h1>Heeey</h1>
+      <Counter />
+    </div>
+  );
+}
+
+function Counter() {
+  const [step, setStep] = useState(1);
+  const [count, setCount] = useState(step);
+  const today = new Date("january 30 2026");
+  today.setDate(today.getDate() + count);
+  console.log(today);
+  return (
+    <div>
+      <div>
+        <button onClick={() => setStep((s) => s - 1)}>-</button>
+        <span>Step: {step}</span>
+        <button onClick={() => setStep((s) => s + 1)}>+</button>
+      </div>
+
+      <div>
+        <button onClick={() => setCount((c) => c - step)}>-</button>
+        <span>Count: {count}</span>
+        <button onClick={() => setCount((c) => c + step)}>+</button>
+      </div>
+
+      <h3>
+        {count === 0
+          ? "Today is"
+          : count > 0
+          ? `${count} days from today`
+          : `${count} days ago was`}{" "}
+        {today.toDateString()}
+      </h3>
+    </div>
+  );
+}
